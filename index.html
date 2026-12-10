@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Les outils de Sous le capot</title>
-<meta name="claude:search" content="Page lien-en-bio du compte TikTok Sous le capot : les outils auto montrés dans les vidéos (compresseur, housse antigivre, booster, lecteur OBD2…), classés par vidéo, avec un bouton vers Amazon. Look affiche de garage : rouge, asphalte, ligne jaune de route.">
+<meta name="claude:search" content="Page lien-en-bio du compte TikTok Sous le capot : le kit qui évite la galère en voiture (booster, compresseur, grattoir, OBD2, dashcam…). Chaque outil part d'une situation vécue, explique pourquoi l'avoir dans sa voiture et renvoie vers Amazon. Look affiche de garage : rouge, asphalte, ligne jaune.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap">
 <style>
-/* VOICE: un pote mécano qui te montre ses outils, direct, tutoiement
-   IDEA: le panneau d'outils d'un garage, chaque outil rangé sous la vidéo où on l'a vu
-   PICTURE: bandeau route asphalte + voiture rouge capot ouvert, ligne jaune
-   COLOUR+TYPE: rouge #e63c3c dominant, asphalte #23262e, jaune route #ffc928 ; Archivo Black + Inter
-   LAYOUT: une colonne mobile, cartes produit, mention partenaire en haut et en bas */
-:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#16181d);--card:light-dark(#ffffff,#22252c);--ink:light-dark(#17181c,#f1efea);--soft:light-dark(#5d6170,#a9adb8);--red:#e63c3c;--asph:#23262e;--yel:#ffc928;--line:light-dark(#e2ded6,#33363f)}
+/* VOICE: un pote mécano, direct, tutoiement, situations vécues
+   IDEA: la boîte à gants idéale, rangée par galère (panne, hiver, prévenir, accrochage, propreté)
+   PICTURE: bandeau route + voiture rouge capot ouvert
+   COLOUR+TYPE: rouge #e63c3c, asphalte #23262e, jaune #ffc928 ; Archivo Black + Inter
+   LAYOUT: une colonne mobile : promesse, 2 indispensables, galères, rappel final */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#16181d);--card:light-dark(#ffffff,#22252c);--ink:light-dark(#17181c,#f1efea);--soft:light-dark(#555a68,#a9adb8);--red:#e63c3c;--asph:#23262e;--yel:#ffc928;--line:light-dark(#e2ded6,#33363f);--sit:light-dark(#fff4f1,#2c2224)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
 a{color:inherit}
 .wrap{max-width:720px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -27,10 +27,12 @@ a{color:inherit}
 
 <style>
 .hero{background:var(--red);color:#fff}
-.hero .wrap{padding-block:28px 0}
+.hero .wrap{padding-block:26px 0}
 .badge{display:inline-block;background:#fff;color:var(--red);font:700 13px Inter,sans-serif;padding:5px 12px;border-radius:999px}
 .hero h1{font-size:clamp(32px,9vw,48px);margin:14px 0 10px}
-.hero p{margin:0 0 18px;max-width:34em;font-size:16px}
+.hero p{margin:0 0 16px;max-width:34em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips a{background:rgba(0,0,0,.22);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
 .road{display:block;width:100%;height:auto}
 .disc{background:var(--asph);color:#e9e7e1;font-size:13px}
 .disc .wrap{padding-block:12px}
@@ -38,18 +40,21 @@ a{color:inherit}
 <header class="hero">
   <div class="wrap">
     <span class="badge">@souslecapot.fr1</span>
-    <h1>Les outils vus dans mes vidéos</h1>
-    <p>Chaque outil est rangé sous la vidéo où on en parle. Un clic t'emmène sur Amazon.</p>
+    <h1>Le kit qui t'évite la galère</h1>
+    <p>Les outils dont on parle dans les vidéos. Chacun règle un problème que tout conducteur finit par avoir un jour.</p>
+    <nav class="chips" aria-label="Aller à">
+      <a href="#panne">Panne</a><a href="#hiver">Hiver</a><a href="#prevenir">Prévenir</a><a href="#accrochage">Accrochage</a><a href="#propre">Propreté</a>
+    </nav>
   </div>
-  <svg class="road" viewBox="0 0 720 200" role="img" aria-label="Voiture rouge sur la route, capot ouvert">
+  <svg class="road" viewBox="0 0 720 170" role="img" aria-label="Voiture blanche capot ouvert sur la route">
     <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e63c3c"/><stop offset="1" stop-color="#ff7a5c"/></linearGradient></defs>
-    <rect width="720" height="200" fill="url(#sky)"/>
-    <path d="M0 120 L110 60 L200 120 Z M150 120 L280 40 L400 120 Z M360 120 L480 70 L590 120 Z M540 120 L650 50 L760 120 Z" fill="#c9302f"/>
-    <path d="M255 55 L280 40 L305 55 Z M625 65 L650 50 L675 65 Z" fill="#fff"/>
-    <rect y="120" width="720" height="16" fill="#5fae5a"/>
-    <rect y="136" width="720" height="64" fill="#23262e"/>
-    <g fill="#ffc928"><rect x="10" y="165" width="70" height="7"/><rect x="130" y="165" width="70" height="7"/><rect x="250" y="165" width="70" height="7"/><rect x="490" y="165" width="70" height="7"/><rect x="610" y="165" width="70" height="7"/></g>
-    <g transform="translate(300 92)">
+    <rect width="720" height="170" fill="url(#sky)"/>
+    <path d="M0 95 L110 40 L200 95 Z M150 95 L280 25 L400 95 Z M360 95 L480 50 L590 95 Z M540 95 L650 35 L760 95 Z" fill="#c9302f"/>
+    <path d="M258 37 L280 25 L302 37 Z M628 47 L650 35 L672 47 Z" fill="#fff"/>
+    <rect y="95" width="720" height="14" fill="#5fae5a"/>
+    <rect y="109" width="720" height="61" fill="#23262e"/>
+    <g fill="#ffc928"><rect x="10" y="137" width="70" height="7"/><rect x="130" y="137" width="70" height="7"/><rect x="250" y="137" width="70" height="7"/><rect x="490" y="137" width="70" height="7"/><rect x="610" y="137" width="70" height="7"/></g>
+    <g transform="translate(300 64)">
       <ellipse cx="80" cy="66" rx="92" ry="7" fill="#000" opacity=".35"/>
       <path d="M8 52 Q4 30 30 28 L58 26 L80 6 L124 6 L146 26 L162 30 Q172 34 170 52 Z" fill="#fff"/>
       <path d="M86 12 L120 12 L136 26 L74 26 Z" fill="#9ed1ff"/>
@@ -62,23 +67,57 @@ a{color:inherit}
 <div class="disc"><div class="wrap">Lien partenaire : en tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. Ça ne change rien au prix pour toi.</div></div>
 
 <style>
-.list{padding-block:24px 8px;display:grid;gap:26px}
-.grp h2{font-size:22px;margin-bottom:4px}
-.grp .why{color:var(--soft);font-size:15px;margin:0 0 12px}
-.items{display:grid;gap:10px}
-.item{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
-.ico{width:52px;height:52px;border-radius:12px;background:var(--asph);display:grid;place-items:center}
-.item b{display:block;font-size:16px;line-height:1.25}
-.item span{display:block;color:var(--soft);font-size:14px;line-height:1.35;margin-top:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--yel);color:#17181c;font-weight:700;text-decoration:none;white-space:nowrap}
-.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-@media(max-width:420px){.item{grid-template-columns:44px 1fr}.ico{width:44px;height:44px}.btn{grid-column:1/-1}}
+.top{padding-block:26px 6px}
+.top h2{font-size:26px;margin-bottom:6px}
+.top p{color:var(--soft);margin:0 0 14px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mini{background:var(--asph);color:#fff;border-radius:18px;padding:16px;display:grid;gap:10px;align-content:space-between}
+.mini b{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;font-size:19px;line-height:1.1}
+.mini span{font-size:14px;color:#cfd2da}
+@media(max-width:460px){.duo{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;background:var(--yel);color:#17181c;font-weight:700;text-decoration:none;white-space:nowrap}
+.btn:focus-visible,.chips a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+<section class="wrap top" aria-labelledby="t-top">
+  <h2 id="t-top">Si tu ne prends que deux choses</h2>
+  <p>Ces deux-là règlent les deux pannes les plus courantes, sans attendre personne.</p>
+  <div class="duo" id="duo"></div>
+</section>
+
+<style>
+.list{padding-block:18px 8px;display:grid;gap:30px}
+.grp>h2{font-size:24px;margin-bottom:4px}
+.grp>.why{color:var(--soft);margin:0 0 12px}
+.cards{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.sit{background:var(--sit);padding:14px 16px;font-style:italic;border-bottom:1px solid var(--line)}
+.body{padding:14px 16px 16px;display:grid;gap:10px}
+.head{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center}
+.ico{width:48px;height:48px;border-radius:12px;background:var(--asph);display:grid;place-items:center}
+.card h3{font-size:19px}
+.card p{margin:0}
+.saves{display:flex;gap:8px;align-items:flex-start;font-size:15px;color:var(--soft)}
+.saves strong{color:var(--ink)}
+.card .btn{justify-self:start}
+@media(max-width:460px){.card .btn{justify-self:stretch}}
 </style>
 <main class="wrap list" id="list"></main>
 
 <style>
+.end{background:var(--asph);color:#fff;margin-top:26px}
+.end .wrap{padding-block:28px}
+.end h2{font-size:26px;margin-bottom:8px}
+.end p{color:#cfd2da;margin:0 0 16px}
+.end .row{display:flex;flex-wrap:wrap;gap:10px}
 .foot{padding-block:18px 40px;color:var(--soft);font-size:13px}
 </style>
+<section class="end" aria-labelledby="t-end">
+  <div class="wrap">
+    <h2 id="t-end">Le jour où ça t'arrive, il est trop tard pour commander</h2>
+    <p>Une batterie à plat ou un pneu à plat, ça ne prévient pas. Ces outils tiennent dans un coffre et servent pendant des années.</p>
+    <div class="row" id="endrow"></div>
+  </div>
+</section>
 <footer class="wrap foot">
   <p>Je ne mets que des outils dont on parle dans les vidéos. Vérifie toujours que le modèle convient à ta voiture avant d'acheter.</p>
   <p>Partenaire Amazon : je réalise un bénéfice sur les achats remplissant les conditions requises.</p>
@@ -87,7 +126,7 @@ a{color:inherit}
 <script>
 {
 const TAG = "souslecapot08-21";
-const link = q => "https://www.amazon.fr/s?k=" + encodeURIComponent(q) + "&tag=" + TAG;
+const search = q => "https://www.amazon.fr/s?k=" + encodeURIComponent(q) + "&tag=" + TAG;
 const IC = {
   air:'<path d="M8 28h20a6 6 0 1 0-6-6M8 20h12a5 5 0 1 0-5-5M8 36h16a5 5 0 1 1-5 5" fill="none" stroke="#ffc928" stroke-width="3.5" stroke-linecap="round"/>',
   gauge:'<circle cx="26" cy="28" r="15" fill="none" stroke="#ffc928" stroke-width="3.5"/><path d="M26 28 L35 20" stroke="#e63c3c" stroke-width="4" stroke-linecap="round"/>',
@@ -98,38 +137,81 @@ const IC = {
   plug:'<rect x="14" y="16" width="24" height="20" rx="4" fill="none" stroke="#ffc928" stroke-width="3.5"/><path d="M20 22h12M20 30h8" stroke="#bfc3cc" stroke-width="3"/>',
   cam:'<rect x="10" y="17" width="26" height="18" rx="4" fill="#bfc3cc"/><path d="M36 22l8-5v18l-8-5z" fill="#ffc928"/><circle cx="23" cy="26" r="5" fill="#23262e"/>'
 };
-const DATA = [
-  {t:"Pneus gonflés à chaud", w:"On gonfle à froid, chez soi, avant de rouler : un compresseur et un manomètre fiable suffisent.", items:[
-    {i:"air", n:"Compresseur portable sans fil Oasser", d:"Gonfle à la maison, pneus froids · noté 4,6/5", u:"https://link.amazon/B0bgCLVhl"},
-    {i:"gauge", n:"Manomètre de pneus digital", d:"Plus précis que celui de la station", q:"manometre pneu digital"}]},
-  {t:"Pare-brise gelé", w:"Ni eau chaude ni carte bancaire : on protège la veille ou on gratte proprement.", items:[
-    {i:"snow", n:"Housse antigivre de pare-brise", d:"Posée le soir, rien à gratter le matin", q:"housse antigivre pare-brise"},
-    {i:"snow", n:"Grattoir à givre", d:"Lame large qui ne raye pas", q:"grattoir givre pare-brise"},
-    {i:"drop", n:"Dégivrant en spray", d:"Pour les matins très froids", q:"degivrant pare-brise spray"}]},
-  {t:"Laver sa voiture en hiver", w:"Un rinçage du dessous chasse le sel ; le reste, avec de bonnes microfibres.", items:[
-    {i:"drop", n:"Kit microfibres de lavage", d:"Gants et chiffons qui ne rayent pas", q:"kit microfibre lavage voiture"}]},
-  {t:"Batterie à plat", w:"Plus besoin d'un voisin et de câbles : le booster démarre la voiture seul.", items:[
-    {i:"bolt", n:"Booster de démarrage", d:"Démarre sans deuxième voiture", q:"booster demarrage voiture"}]},
-  {t:"Usure des pneus", w:"Un bord raboté ou un pneu trop lisse se voit avant le contrôle technique.", items:[
-    {i:"tire", n:"Jauge de profondeur de pneus", d:"Mesure en 2 secondes", q:"jauge profondeur pneu"}]},
-  {t:"Voyants et moteur", w:"Le lecteur lit les codes défaut que le garage lit, depuis ton téléphone.", items:[
-    {i:"plug", n:"Lecteur OBD2 Bluetooth", d:"Lit les codes défaut sur ton téléphone", q:"lecteur obd2 bluetooth"}]},
-  {t:"Sécurité sur la route", w:"En cas d'accrochage, la vidéo vaut mieux qu'un long débat.", items:[
-    {i:"cam", n:"Dashcam", d:"Filme la route en continu", q:"dashcam voiture"}]}
+const P = {
+  booster:{i:"bolt", n:"Booster de démarrage", u:"https://link.amazon/B0fturZyH",
+    s:"Lundi, 7 h 40, il fait −2 °C. Tu tournes la clé : clic, clic… plus rien. Tu es déjà en retard.",
+    w:"Tu le branches sur ta batterie et tu démarres seul, en deux minutes. Pas besoin d'une deuxième voiture ni de câbles, ni de trouver quelqu'un qui accepte de t'aider.",
+    x:"l'attente d'un dépanneur ou d'un voisin, un matin où tout le monde est pressé"},
+  compresseur:{i:"air", n:"Compresseur portable sans fil", u:"https://link.amazon/B0bgCLVhl",
+    s:"Le voyant pression s'allume sur l'autoroute. La prochaine station est à 30 km, et son gonfleur est peut-être en panne.",
+    w:"Tu affiches la bonne pression, il gonfle et s'arrête tout seul. Chez toi, pneus froids, c'est comme ça qu'on gonfle juste. Il tient dans la boîte à gants.",
+    x:"rouler sous-gonflé : plus de carburant brûlé, des pneus qui s'usent plus vite et une voiture moins stable"},
+  manometre:{i:"gauge", n:"Manomètre digital", u:"https://link.amazon/B00KhH0jR",
+    s:"Un de tes pneus a l'air un peu bas. À l'œil, impossible de savoir de combien.",
+    w:"Un pneu perd de l'air tout seul, un peu chaque mois, sans que ça se voie. En dix secondes tu as le vrai chiffre, plus fiable que l'appareil fatigué de la station.",
+    x:"découvrir le problème quand le pneu est déjà abîmé"},
+  jauge:{i:"tire", n:"Jauge de profondeur de pneus", q:"jauge profondeur pneu",
+    s:"Le contrôle technique approche, ou tu pars en vacances chargé. Tes pneus sont-ils encore bons ?",
+    w:"Le minimum légal est de 1,6 mm, et un pneu presque lisse freine beaucoup moins bien sur route mouillée. Tu le mesures en deux secondes, sans attendre le garage.",
+    x:"rouler sur des pneus usés sans le savoir"},
+  obd:{i:"plug", n:"Lecteur OBD2 Bluetooth", u:"https://link.amazon/B069oq9H9",
+    s:"Le voyant moteur orange s'allume. C'est grave ? Tu peux rouler ? Aucune idée.",
+    w:"Tu le branches sous le volant et ton téléphone affiche le code du défaut, le même que lit le garage. Tu sais tout de suite si c'est urgent ou si ça peut attendre.",
+    x:"rouler dans le doute, ou payer un diagnostic juste pour lire un code"},
+  grattoir:{i:"snow", n:"Grattoir à givre", u:"https://link.amazon/B08fmXW9y",
+    s:"7 h, pare-brise tout blanc. Tu grattes avec ta carte de fidélité… ou tu sors la bouilloire.",
+    w:"Une lame large qui ne raye pas, et c'est fini en une minute. L'eau chaude sur un pare-brise gelé, c'est le risque de le fissurer.",
+    x:"un pare-brise fissuré, ou partir en ne voyant qu'à travers un petit trou"},
+  degivrant:{i:"drop", n:"Dégivrant en spray", u:"https://link.amazon/B03t9UQsL",
+    s:"Les matins de grand froid, la glace est si épaisse que le grattoir ne suffit plus.",
+    w:"Tu pulvérises, la glace fond, tu passes un coup de grattoir. Marche aussi sur les serrures et les essuie-glaces collés.",
+    x:"faire tourner le moteur un quart d'heure à l'arrêt pour dégivrer"},
+  housse:{i:"snow", n:"Housse antigivre de pare-brise", q:"housse antigivre pare-brise",
+    s:"La météo annonce du gel cette nuit. Demain matin, tu n'as pas dix minutes à perdre.",
+    w:"Tu la poses le soir en trente secondes. Le matin, tu l'enlèves : pare-brise propre, rien à gratter.",
+    x:"le grattage du matin, tout simplement"},
+  dashcam:{i:"cam", n:"Dashcam", u:"https://link.amazon/B0jiyNJrG",
+    s:"Un accrochage au rond-point. L'autre conducteur jure que c'est toi qui as coupé la route.",
+    w:"Elle filme la route en continu. En cas de litige, tu as les images de ce qui s'est vraiment passé, au lieu de ta parole contre la sienne.",
+    x:"un constat qui tourne en ta défaveur faute de preuve"},
+  micro:{i:"drop", n:"Kit microfibres de lavage", u:"https://link.amazon/B0gItOPR6",
+    s:"L'hiver, ta voiture est couverte de sel de déneigement, surtout en dessous.",
+    w:"Le sel ronge le métal. Un rinçage régulier avec de bonnes microfibres l'enlève sans rayer la peinture, comme dans notre vidéo sur le lavage en hiver.",
+    x:"la rouille qui s'installe sur le bas de caisse"}
+};
+const G = [
+  {id:"panne", t:"La panne qui t'immobilise", w:"Les deux galères les plus courantes, celles qui gâchent une matinée.", k:["booster","compresseur"]},
+  {id:"hiver", t:"L'hiver, tous les matins", w:"Gagner dix minutes chaque matin, sans abîmer ton pare-brise.", k:["housse","grattoir","degivrant"]},
+  {id:"prevenir", t:"Voir venir les problèmes", w:"Repérer un souci avant qu'il coûte cher.", k:["manometre","jauge","obd"]},
+  {id:"accrochage", t:"En cas d'accrochage", w:"Ta meilleure preuve quand c'est parole contre parole.", k:["dashcam"]},
+  {id:"propre", t:"Garder ta voiture saine", w:"Le sel et la saleté, c'est de la rouille en préparation.", k:["micro"]}
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("list").innerHTML = DATA.map(g => `
-  <section class="grp">
+const href = p => esc(p.u || search(p.q));
+const btn = (p, txt) => `<a class="btn" href="${href(p)}" target="_blank" rel="sponsored noopener">${esc(txt)}</a>`;
+const icon = p => `<svg width="48" height="48" viewBox="0 0 52 52" aria-hidden="true">${IC[p.i]}</svg>`;
+
+document.getElementById("duo").innerHTML = ["booster","compresseur"].map(k => { const p = P[k]; return `
+  <div class="mini"><b>${esc(p.n)}</b><span>${esc(p.s)}</span>${btn(p, "Voir sur Amazon")}</div>`; }).join("");
+
+document.getElementById("list").innerHTML = G.map(g => `
+  <section class="grp" id="${g.id}">
     <h2>${esc(g.t)}</h2>
     <p class="why">${esc(g.w)}</p>
-    <div class="items">${g.items.map(x => `
-      <div class="item">
-        <div class="ico"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true">${IC[x.i]}</svg></div>
-        <div><b>${esc(x.n)}</b><span>${esc(x.d)}</span></div>
-        <a class="btn" href="${esc(x.u || link(x.q))}" target="_blank" rel="sponsored noopener">Voir sur Amazon</a>
-      </div>`).join("")}
+    <div class="cards">${g.k.map(k => { const p = P[k]; return `
+      <article class="card">
+        <div class="sit">${esc(p.s)}</div>
+        <div class="body">
+          <div class="head"><div class="ico">${icon(p)}</div><h3>${esc(p.n)}</h3></div>
+          <p>${esc(p.w)}</p>
+          <p class="saves"><span aria-hidden="true">✋</span><span><strong>Ce que tu évites :</strong> ${esc(p.x)}.</span></p>
+          ${btn(p, "Voir le prix sur Amazon")}
+        </div>
+      </article>`; }).join("")}
     </div>
   </section>`).join("");
+
+document.getElementById("endrow").innerHTML = ["booster","compresseur"].map(k => btn(P[k], P[k].n)).join("");
 }
 </script>
 </body>
