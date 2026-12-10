@@ -110,8 +110,10 @@ a{color:inherit}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .sit{background:var(--sit);padding:14px 16px;font-style:italic;border-bottom:1px solid var(--line)}
 .body{padding:14px 16px 16px;display:grid;gap:10px}
-.head{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center}
-.ico{width:48px;height:48px;border-radius:12px;background:var(--asph);display:grid;place-items:center}
+.head{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center}
+.ill{width:112px;height:112px;border-radius:16px;background:light-dark(#eef0f3,#2d313a);display:grid;place-items:center}
+.ill svg{width:100%;height:100%}
+.mill{width:100%;height:120px;background:#2d313a}
 .card h3{font-size:19px}
 .card p{margin:0}
 .saves{display:flex;gap:8px;align-items:flex-start;font-size:15px;color:var(--soft)}
@@ -154,6 +156,18 @@ const IC = {
   tire:'<circle cx="26" cy="26" r="16" fill="none" stroke="#bfc3cc" stroke-width="7"/><circle cx="26" cy="26" r="5" fill="#ffc928"/>',
   plug:'<rect x="14" y="16" width="24" height="20" rx="4" fill="none" stroke="#ffc928" stroke-width="3.5"/><path d="M20 22h12M20 30h8" stroke="#bfc3cc" stroke-width="3"/>',
   cam:'<rect x="10" y="17" width="26" height="18" rx="4" fill="#bfc3cc"/><path d="M36 22l8-5v18l-8-5z" fill="#ffc928"/><circle cx="23" cy="26" r="5" fill="#23262e"/>'
+};
+const ILL = {
+  compresseur:`<rect x="30" y="22" width="56" height="78" rx="12" fill="#1b1d22"/><rect x="34" y="26" width="48" height="70" rx="9" fill="#2a2d34"/><rect x="38" y="32" width="40" height="30" rx="5" fill="#0b0d12"/><text x="58" y="51" font-family="Arial" font-weight="700" font-size="15" fill="#fff" text-anchor="middle">2.50</text><text x="58" y="59" font-family="Arial" font-size="6" fill="#9aa0aa" text-anchor="middle">Bar</text><rect x="40" y="70" width="10" height="5" rx="2" fill="#4a4f59"/><rect x="53" y="70" width="10" height="5" rx="2" fill="#4a4f59"/><rect x="66" y="70" width="10" height="5" rx="2" fill="#4a4f59"/><path d="M40 82h36" stroke="#3a3e47" stroke-width="2"/><path d="M58 22 C58 8 92 6 96 20 C99 30 92 40 94 52" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/><path d="M58 22 C58 8 92 6 96 20 C99 30 92 40 94 52" fill="none" stroke="#3b3f48" stroke-width="2" stroke-dasharray="3 3"/><rect x="89" y="50" width="10" height="14" rx="2" fill="#c9a227"/><rect x="91" y="62" width="6" height="6" fill="#a8861c"/>`,
+  booster:`<rect x="22" y="38" width="64" height="58" rx="12" fill="#1b1d22"/><rect x="22" y="38" width="64" height="14" rx="7" fill="#f28c28"/><rect x="34" y="58" width="40" height="18" rx="4" fill="#0b0d12"/><text x="54" y="71" font-family="Arial" font-weight="700" font-size="11" fill="#5fe08a" text-anchor="middle">100%</text><circle cx="40" cy="86" r="4" fill="#f28c28"/><rect x="50" y="83" width="18" height="6" rx="3" fill="#3a3e47"/><path d="M86 60 C100 58 100 40 92 30" fill="none" stroke="#e63c3c" stroke-width="4"/><path d="M86 74 C106 74 108 52 104 40" fill="none" stroke="#222" stroke-width="4"/><path d="M86 26 l12 -8 l4 6 l-12 8 z" fill="#e63c3c"/><path d="M98 36 l12 -8 l4 6 l-12 8 z" fill="#222"/>`,
+  manometre:`<rect x="20" y="28" width="46" height="66" rx="14" fill="#2a2d34"/><rect x="26" y="36" width="34" height="24" rx="4" fill="#bfe3c6"/><text x="43" y="53" font-family="Arial" font-weight="700" font-size="13" fill="#1b1d22" text-anchor="middle">2.3</text><circle cx="43" cy="74" r="6" fill="#f2c230"/><path d="M66 62 H84 C94 62 96 52 104 50" fill="none" stroke="#1b1d22" stroke-width="6" stroke-linecap="round"/><rect x="98" y="42" width="14" height="14" rx="3" fill="#c0c4cc"/>`,
+  jauge:`<rect x="16" y="52" width="74" height="16" rx="5" fill="#2a2d34"/><rect x="88" y="56" width="22" height="8" rx="2" fill="#c0c4cc"/><g stroke="#fff" stroke-width="1.4">${Array.from({length:9},(_,i)=>`<path d="M${24+i*7} 54 v${i%2?5:8}"/>`).join("")}</g><rect x="58" y="44" width="10" height="32" rx="3" fill="#e63c3c"/><text x="40" y="90" font-family="Arial" font-weight="700" font-size="11" fill="#555a68">mm</text>`,
+  obd:`<rect x="30" y="40" width="54" height="40" rx="8" fill="#1b1d22"/><path d="M36 80 h42 l-6 18 h-30 z" fill="#2a2d34"/><g fill="#c0c4cc">${Array.from({length:8},(_,i)=>`<rect x="${40+i*5}" y="86" width="2.5" height="8"/>`).join("")}</g><circle cx="57" cy="56" r="5" fill="#3ea0ff"/><text x="57" y="72" font-family="Arial" font-weight="700" font-size="8" fill="#9aa0aa" text-anchor="middle">OBD2</text><path d="M86 34 a12 12 0 0 1 12 12 M86 26 a20 20 0 0 1 20 20" fill="none" stroke="#3ea0ff" stroke-width="3" stroke-linecap="round"/>`,
+  grattoir:`<path d="M18 40 h50 l6 16 h-62 z" fill="#2f7ed8"/><rect x="18" y="38" width="50" height="4" fill="#d9e6f7"/><rect x="66" y="50" width="40" height="14" rx="7" transform="rotate(20 66 50)" fill="#1f5fae"/><circle cx="96" cy="72" r="3" fill="#d9e6f7"/>`,
+  degivrant:`<rect x="40" y="34" width="36" height="66" rx="8" fill="#2f7ed8"/><rect x="40" y="58" width="36" height="22" fill="#fff"/><text x="58" y="73" font-family="Arial" font-weight="700" font-size="8" fill="#2f7ed8" text-anchor="middle">-30°C</text><rect x="48" y="22" width="20" height="14" rx="3" fill="#e6e8ec"/><rect x="66" y="25" width="8" height="5" fill="#9aa0aa"/><g fill="#9ed1ff"><circle cx="84" cy="24" r="2.5"/><circle cx="92" cy="20" r="2"/><circle cx="90" cy="30" r="2"/><circle cx="99" cy="26" r="1.6"/></g>`,
+  housse:`<path d="M14 84 L30 40 H90 L106 84 Z" fill="#9ed1ff"/><path d="M20 82 L33 44 H87 L100 82 Z" fill="#b9bec7"/><path d="M33 44 H87 L100 82 H20 Z" fill="none" stroke="#7d838e" stroke-width="2" stroke-dasharray="4 3"/><rect x="10" y="84" width="100" height="10" rx="4" fill="#e9e7e1"/><path d="M20 82 l-8 14 M100 82 l8 14" stroke="#555a68" stroke-width="3"/>`,
+  dashcam:`<path d="M10 20 H110" stroke="#9ed1ff" stroke-width="6"/><rect x="52" y="22" width="16" height="10" rx="3" fill="#2a2d34"/><path d="M60 32 v8" stroke="#2a2d34" stroke-width="5"/><rect x="30" y="40" width="60" height="38" rx="10" fill="#1b1d22"/><circle cx="60" cy="59" r="13" fill="#2a2d34"/><circle cx="60" cy="59" r="8" fill="#0b0d12"/><circle cx="57" cy="56" r="2.5" fill="#5a7bb5"/><circle cx="83" cy="47" r="2.5" fill="#e63c3c"/>`,
+  micro:`<rect x="16" y="66" width="78" height="14" rx="5" fill="#2f7ed8"/><rect x="20" y="54" width="74" height="14" rx="5" fill="#f2c230"/><rect x="14" y="42" width="78" height="14" rx="5" fill="#e63c3c"/><path d="M64 38 c0-16 30-16 30 0 v34 c0 8-30 8-30 0 z" fill="#9aa0aa"/><g fill="#c7cbd2">${Array.from({length:12},(_,i)=>`<circle cx="${68+(i%4)*7}" cy="${36+Math.floor(i/4)*9}" r="3"/>`).join("")}</g>`
 };
 const P = {
   booster:{i:"bolt", n:"Booster de démarrage", u:"https://link.amazon/B0fturZyH",
@@ -207,10 +221,10 @@ const G = [
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const href = p => esc(p.u || search(p.q));
 const btn = (p, txt) => `<a class="btn" href="${href(p)}" target="_blank" rel="sponsored noopener">${esc(txt)}</a>`;
-const icon = p => `<svg width="48" height="48" viewBox="0 0 52 52" aria-hidden="true">${IC[p.i]}</svg>`;
+const icon = (p, k) => `<svg viewBox="0 0 120 120" aria-hidden="true">${ILL[k] || ""}</svg>`;
 
 document.getElementById("duo").innerHTML = ["booster","compresseur"].map(k => { const p = P[k]; return `
-  <div class="mini"><b>${esc(p.n)}</b><span>${esc(p.s)}</span>${btn(p, "Voir sur Amazon")}</div>`; }).join("");
+  <div class="mini"><div class="ill mill">${icon(p, k)}</div><b>${esc(p.n)}</b><span>${esc(p.s)}</span>${btn(p, "Voir sur Amazon")}</div>`; }).join("");
 
 document.getElementById("list").innerHTML = G.map(g => `
   <section class="grp" id="${g.id}">
@@ -220,7 +234,7 @@ document.getElementById("list").innerHTML = G.map(g => `
       <article class="card">
         <div class="sit">${esc(p.s)}</div>
         <div class="body">
-          <div class="head"><div class="ico">${icon(p)}</div><h3>${esc(p.n)}</h3></div>
+          <div class="head"><div class="ill">${icon(p, k)}</div><h3>${esc(p.n)}</h3></div>
           <p>${esc(p.w)}</p>
           <p class="saves"><span aria-hidden="true">✋</span><span><strong>Ce que tu évites :</strong> ${esc(p.x)}.</span></p>
           ${btn(p, "Voir le prix sur Amazon")}
