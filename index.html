@@ -100,7 +100,7 @@ const IC = {
 };
 const DATA = [
   {t:"Pneus gonflés à chaud", w:"On gonfle à froid, chez soi, avant de rouler : un compresseur et un manomètre fiable suffisent.", items:[
-    {i:"air", n:"Compresseur portable sans fil", d:"Gonfle à la maison, pneus froids", q:"compresseur portable sans fil voiture"},
+    {i:"air", n:"Compresseur portable sans fil Oasser", d:"Gonfle à la maison, pneus froids · noté 4,6/5", u:"https://link.amazon/B0bgCLVhl"},
     {i:"gauge", n:"Manomètre de pneus digital", d:"Plus précis que celui de la station", q:"manometre pneu digital"}]},
   {t:"Pare-brise gelé", w:"Ni eau chaude ni carte bancaire : on protège la veille ou on gratte proprement.", items:[
     {i:"snow", n:"Housse antigivre de pare-brise", d:"Posée le soir, rien à gratter le matin", q:"housse antigivre pare-brise"},
@@ -126,7 +126,7 @@ document.getElementById("list").innerHTML = DATA.map(g => `
       <div class="item">
         <div class="ico"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true">${IC[x.i]}</svg></div>
         <div><b>${esc(x.n)}</b><span>${esc(x.d)}</span></div>
-        <a class="btn" href="${esc(link(x.q))}" target="_blank" rel="sponsored noopener">Voir sur Amazon</a>
+        <a class="btn" href="${esc(x.u || link(x.q))}" target="_blank" rel="sponsored noopener">Voir sur Amazon</a>
       </div>`).join("")}
     </div>
   </section>`).join("");
